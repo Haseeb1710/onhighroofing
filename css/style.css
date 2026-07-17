@@ -70,6 +70,10 @@ a:focus-visible, button:focus-visible {
 }
 .display--xl { font-size: clamp(2.6rem, 7vw, 6.2rem); }
 
+/* Line-mask heading reveal: outer clips, inner rises into view */
+.reveal-line { overflow: hidden; }
+.reveal-line__inner { display: block; }
+
 .eyebrow {
   display: inline-block;
   font-size: 0.85rem;
@@ -210,7 +214,9 @@ body.cursor-grow .cursor { width: 42px; height: 42px; }
   height: 1.7em;
   fill: var(--terra);
   flex: none;
+  transition: transform 0.45s var(--ease-out);
 }
+.navbar__brand:hover .navbar__mark { transform: rotate(-10deg) scale(1.1); }
 
 .navbar__links {
   display: flex;
@@ -452,6 +458,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
   margin: 0;
 }
 .values__card p { margin: 0; color: rgba(20 20 15 / 0.72); font-size: 1rem; }
+.counter { font-variant-numeric: tabular-nums; }
 
 .values__map {
   grid-column: 2;
