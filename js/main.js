@@ -13,6 +13,8 @@
     burger.addEventListener('click', function () {
       var open = document.body.classList.toggle('menu-open');
       burger.setAttribute('aria-expanded', String(open));
+      var nav = document.querySelector('.navbar');
+      if (open && nav) nav.classList.remove('is-hidden');
       if (lenis) { open ? lenis.stop() : lenis.start(); }
     });
     document.querySelectorAll('.mobile-menu a').forEach(function (a) {

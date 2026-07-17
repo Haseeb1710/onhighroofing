@@ -356,7 +356,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.4rem 0;
+  padding: 1.4rem 0 4.2rem;
   border-top: 1px solid rgba(242 232 212 / 0.22);
   font-size: 0.85rem;
   letter-spacing: 0.14em;
