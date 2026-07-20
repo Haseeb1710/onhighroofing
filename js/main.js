@@ -40,7 +40,11 @@
     lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
+    /* Keep GSAP's default lag smoothing: without it, any hiccup while the
+       page is loading (image decode, font swap, layout) makes GSAP treat
+       the gap as "lost time" and jump animations straight to their end
+       state to catch up - which is why the hero's blur reveal could play
+       out invisibly before the page ever became visible. */
   }
 
   /* Anchor scrolling through Lenis */
@@ -72,11 +76,12 @@
     })
     .to(preloader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' })
     .add(function () { docEl.classList.add('loaded'); })
-    .to(heroImg, { scale: 1, filter: 'blur(0px)', duration: 1.75, ease: 'power3.out' }, '-=0.55')
-    .to(heroLines, { yPercent: 0, duration: 1, stagger: 0.12, ease: 'power4.out' }, '<0.1')
-    .to('.hero__script', { autoAlpha: 1, y: 0, duration: 0.6 }, '<0.25')
-    .to(['.hero__sub', '.hero__actions'], { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 }, '<0.2')
-    .to('.hero__foot', { autoAlpha: 1, y: 0, duration: 0.6 }, '<0.2');
+    .addLabel('curtainGone')
+    .to(heroImg, { scale: 1, filter: 'blur(0px)', duration: 1.9, ease: 'power2.out' }, 'curtainGone')
+    .to(heroLines, { yPercent: 0, duration: 1, stagger: 0.12, ease: 'power4.out' }, 'curtainGone+=0.2')
+    .to('.hero__script', { autoAlpha: 1, y: 0, duration: 0.6 }, 'curtainGone+=0.45')
+    .to(['.hero__sub', '.hero__actions'], { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 }, 'curtainGone+=0.4')
+    .to('.hero__foot', { autoAlpha: 1, y: 0, duration: 0.6 }, 'curtainGone+=0.4');
 
   if (document.readyState === 'complete') { intro.play(); }
   else { window.addEventListener('load', function () { intro.play(); }); }
